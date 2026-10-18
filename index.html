@@ -22,6 +22,84 @@
             padding: 50px 25px;
         }
 
+        /* Password Screen */
+        #passwordScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .password-box {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            background: #191919;
+            border: 1px solid #3a252c;
+            border-radius: 14px;
+            padding: 35px 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .password-box h1 {
+            color: #c77c91;
+            font-size: 30px;
+            font-weight: 400;
+            letter-spacing: 5px;
+            margin-bottom: 18px;
+        }
+
+        .password-box .subtitle {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        #passwordInput {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #444;
+            border-radius: 7px;
+            background: #111;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        #passwordInput:focus {
+            border-color: #c77c91;
+        }
+
+        #passwordButton {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #853c50;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #passwordButton:hover {
+            background: #a64f67;
+        }
+
+        #passwordError {
+            color: #e58b9e;
+            font-size: 13px;
+            margin-top: 15px;
+            min-height: 18px;
+        }
+
+        /* Main Page */
         #mainPage {
             width: 100%;
             max-width: 1250px;
@@ -59,7 +137,7 @@
             margin: 25px auto;
         }
 
-        /* Three-column timeline */
+        /* Three-column Timeline */
         .timeline {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -71,7 +149,7 @@
             min-width: 0;
         }
 
-        /* Date styling */
+        /* Date Styling */
         .timeline-date {
             color: #c77c91;
             font-size: 30px;
@@ -81,7 +159,7 @@
             line-height: 1.4;
         }
 
-        /* Left column */
+        /* Left Column */
         .timeline-entry:nth-child(3n + 1) {
             grid-column: 1;
         }
@@ -90,7 +168,7 @@
             text-align: left;
         }
 
-        /* Middle column */
+        /* Middle Column */
         .timeline-entry:nth-child(3n + 2) {
             grid-column: 2;
         }
@@ -99,7 +177,7 @@
             text-align: center;
         }
 
-        /* Right column */
+        /* Right Column */
         .timeline-entry:nth-child(3n) {
             grid-column: 3;
         }
@@ -233,6 +311,40 @@
 
 <body>
 
+    <!-- PASSWORD SCREEN -->
+    <div id="passwordScreen">
+        <div class="password-box">
+
+            <h1>L S N</h1>
+
+            <p class="subtitle">
+                Some things are not meant for everyone.
+                <br>
+                Enter the password to continue.
+            </p>
+
+            <form id="passwordForm">
+
+                <input
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="passwordButton">
+                    Unlock
+                </button>
+
+                <p id="passwordError" role="alert"></p>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- MAIN PAGE -->
     <main id="mainPage">
 
         <!-- Main Heading -->
@@ -249,10 +361,10 @@
 
         </header>
 
-        <!-- Date-based timeline -->
+        <!-- Date-Based Timeline -->
         <div class="timeline">
 
-            <!-- 12/10/26: LEFT -->
+            <!-- 12/10/26 -->
             <article class="timeline-entry">
 
                 <h2 class="timeline-date">12/10/26</h2>
@@ -272,7 +384,7 @@ to the hi raavan apko ram mil jae</p>
 
             </article>
 
-            <!-- 13/10/26: MIDDLE -->
+            <!-- 13/10/26 -->
             <article class="timeline-entry">
 
                 <section class="message-card">
@@ -290,7 +402,7 @@ after seeing this,</p>
 
             </article>
 
-            <!-- 14/10/26: RIGHT -->
+            <!-- 14/10/26 -->
             <article class="timeline-entry">
 
                 <section class="message-card">
@@ -310,12 +422,11 @@ kyuki mai just vaisa hi treatment expect kr rha tha jo mai
 de rha tha or jab vo mujhe nhi mila mera behaviour change
 hua and suddenly love was gone by her for me ,</p>
 
-
                 </section>
 
             </article>
 
-            <!-- 13/10/26: NEW ENTRY -->
+            <!-- 13/10/26: New Entry -->
             <article class="timeline-entry">
 
                 <h2 class="timeline-date">13/10/26</h2>
@@ -341,11 +452,11 @@ There will be a void.
 
 And must be thinking ki why do you want to leave her?
 Firstly, i don't want to, kbhi nhi chahta tha. But my whole
-point was to make her happy, make her life easy, and if i
-am not able to do this, i am making her cry every day,
+point was to make her happy, make her life easy, and if
+i am not able to do this, i am making her cry every day,
 then am i the right person for her?
-                    
-Hope my absence will give you the peace ,my love couldn't.</p>
+
+Hope my absence will give you the peace, my love couldn't.</p>
 
                 </section>
 
@@ -370,6 +481,34 @@ Hope my absence will give you the peace ,my love couldn't.</p>
 
     </main>
 
+    <!-- PASSWORD CHECK -->
+    <script>
+        const correctPassword = "LSN123";
+
+        const passwordForm = document.getElementById("passwordForm");
+        const passwordInput = document.getElementById("passwordInput");
+        const passwordScreen = document.getElementById("passwordScreen");
+        const passwordError = document.getElementById("passwordError");
+
+        passwordForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (passwordInput.value === correctPassword) {
+
+                passwordScreen.style.display = "none";
+                passwordError.textContent = "";
+
+            } else {
+
+                passwordError.textContent =
+                    "Incorrect password. Try again.";
+
+                passwordInput.value = "";
+                passwordInput.focus();
+
+            }
+        });
+    </script>
+
 </body>
 </html>
-```
